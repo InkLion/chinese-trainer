@@ -8,9 +8,41 @@ export const CATEGORIES = {
   date: 'Дата',
   daily: 'Обычная жизнь',
   colors: 'Цвета'
+  numbers: 'Цифры'
 };
 
 export const WORDS = [
+  // Цифры
+  { hanzi: "零", pinyin: "líng", translation: "Ноль", category: "numbers" },
+  { hanzi: "一", pinyin: "yī", translation: "Один", category: "numbers" },
+  { hanzi: "二", pinyin: "èr", translation: "Два", category: "numbers" },
+  { hanzi: "三", pinyin: "sān", translation: "Три", category: "numbers" },
+  { hanzi: "四", pinyin: "sì", translation: "Четыре", category: "numbers" },
+  { hanzi: "五", pinyin: "wǔ", translation: "Пять", category: "numbers" },
+  { hanzi: "六", pinyin: "liù", translation: "Шесть", category: "numbers" },
+  { hanzi: "七", pinyin: "qī", translation: "Семь", category: "numbers" },
+  { hanzi: "八", pinyin: "bā", translation: "Восемь", category: "numbers" },
+  { hanzi: "九", pinyin: "jiǔ", translation: "Девять", category: "numbers" },
+  { hanzi: "十", pinyin: "shí", translation: "Десять", category: "numbers" },
+  { hanzi: "百", pinyin: "bǎi", translation: "Сто", category: "numbers" },
+  { hanzi: "千", pinyin: "qiān", translation: "Тысяча", category: "numbers" },
+  { hanzi: "两", pinyin: "liǎng", translation: "Пара, два (искл.)", category: "numbers" },
+
+    // Время
+  { hanzi: "时间", pinyin: "shí jiān", translation: "Время", category: "time" },
+  { hanzi: "点", pinyin: "diǎn", translation: "Час", category: "time" },
+  { hanzi: "分", pinyin: "fēn", translation: "Минута", category: "time" },
+  { hanzi: "半", pinyin: "bàn", translation: "Половина", category: "time" },
+  { hanzi: "刻", pinyin: "kè", translation: "Четверть", category: "time" },
+  { hanzi: "差", pinyin: "chà", translation: "Без", category: "time" },
+  { hanzi: "现在", pinyin: "xiàn zài", translation: "Сейчас", category: "time" },
+  { hanzi: "早上", pinyin: "zǎo shang", translation: "Утро (5:00 - 9:00)", category: "time" },
+  { hanzi: "上午", pinyin: "shang wǔ", translation: "До обеда (9:00 - 12:00)", category: "time" },
+  { hanzi: "中午", pinyin: "zhōng wǔ", translation: "Обед (12:00 - 14:00)", category: "time" },
+  { hanzi: "下午", pinyin: "xià wǔ", translation: "Днем (14:00 - 18:00)", category: "time" },
+  { hanzi: "晚上", pinyin: "wǎn shang", translation: "Вечер (18:00 - 00:00)", category: "time" },
+  { hanzi: "夜里", pinyin: "yè lǐ", translation: "Ночь (00:00 - 5:00", category: "time" },
+
   // Приветствия
   { hanzi: "你好", pinyin: "nǐ hǎo", translation: "Привет", category: "greetings" },
   { hanzi: "您好", pinyin: "nín hǎo", translation: "Здравствуйте", category: "greetings" },
@@ -21,7 +53,14 @@ export const WORDS = [
   { hanzi: "谢谢", pinyin: "xiè xie", translation: "Спасибо", category: "greetings" },
   { hanzi: "不用谢", pinyin: "bù yòng xiè", translation: "Пожалуйста", category: "greetings" },
   { hanzi: "朋友", pinyin: "péng you", translation: "Друг", category: "greetings" },
-  { hanzi: "很高兴认识你", pinyin: "hěn gāo xìng rèn shi nǐ", translation: "Приятно познакомиться", category: "greetings" },
+  { hanzi: "很", pinyin: "hěn", translation: "Очень", category: "greetings" },
+  { hanzi: "高兴", pinyin: "gāo xīng", translation: "Радостный, приятный", category: "greetings" },
+  { hanzi: "认识", pinyin: "rèn shí", translation: "Познакомиться, знать", category: "greetings" },
+  { hanzi: "叫", pinyin: "jiào", translation: "Зваться", category: "greetings" },
+  { hanzi: "名字", pinyin: "míng zì", translation: "Имя", category: "greetings" },
+  { hanzi: "生日", pinyin: "shēng rì", translation: "День рождения", category: "greetings" },
+  { hanzi: "姓", pinyin: "xìng", translation: "Фамилия", category: "greetings" },
+  { hanzi: "岁", pinyin: "suì", translation: "Возраст, лет", category: "greetings" },
 
   // Местоимения
   { hanzi: "我", pinyin: "wǒ", translation: "Я", category: "pronouns" },
@@ -40,18 +79,6 @@ export const WORDS = [
   { hanzi: "姐姐", pinyin: "jiě jie", translation: "Старшая сестра", category: "family" },
   { hanzi: "妹妹", pinyin: "mèi mei", translation: "Младшая сестра", category: "family" },
   { hanzi: "宝贝", pinyin: "bǎo bèi", translation: "Ребёнок", category: "family" },
-
-  // Время
-  { hanzi: "时间", pinyin: "shí jiān", translation: "Время", category: "time" },
-  { hanzi: "点", pinyin: "diǎn", translation: "Час", category: "time" },
-  { hanzi: "分", pinyin: "fēn", translation: "Минута", category: "time" },
-  { hanzi: "半", pinyin: "bàn", translation: "Половина", category: "time" },
-  { hanzi: "刻", pinyin: "kè", translation: "Четверть", category: "time" },
-  { hanzi: "现在", pinyin: "xiàn zài", translation: "Сейчас", category: "time" },
-  { hanzi: "早上", pinyin: "zǎo shang", translation: "Утро", category: "time" },
-  { hanzi: "中午", pinyin: "zhōng wǔ", translation: "Обед", category: "time" },
-  { hanzi: "下午", pinyin: "xià wǔ", translation: "Днем", category: "time" },
-  { hanzi: "晚上", pinyin: "wǎn shang", translation: "Вечер", category: "time" },
 
   // Дата
   { hanzi: "日期", pinyin: "rì qī", translation: "Дата", category: "date" },
