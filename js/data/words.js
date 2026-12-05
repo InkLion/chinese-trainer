@@ -1,14 +1,15 @@
 // js/data/words.js
 
 export const CATEGORIES = {
+  numbers: 'Цифры',
+  time: 'Время',
+  date: 'Дата',
   greetings: 'Приветствия',
   pronouns: 'Местоимения',
   family: 'Семья',
-  time: 'Время',
-  date: 'Дата',
   daily: 'Обычная жизнь',
-  colors: 'Цвета'
-  numbers: 'Цифры'
+  colors: 'Цвета',
+  vocabulary: 'Общая лексика'
 };
 
 export const WORDS = [
@@ -92,6 +93,8 @@ export const WORDS = [
   { hanzi: "星期", pinyin: "xīng qī", translation: "Неделя", category: "date" },
 
   // Обычная жизнь
+  { hanzi: "日常的", pinyin: "rì cháng de", translation: "Обычный", category: "daily" },
+  { hanzi: "生活", pinyin: "shēng huó", translation: "Жизнь", category: "daily" },
   { hanzi: "起床", pinyin: "qǐ chuáng", translation: "Вставать", category: "daily" },
   { hanzi: "睡觉", pinyin: "shuì jiào", translation: "Спать", category: "daily" },
   { hanzi: "吃", pinyin: "chī", translation: "Есть", category: "daily" },
@@ -115,5 +118,15 @@ export const WORDS = [
   { hanzi: "米色", pinyin: "mǐ sè", translation: "Бежевый", category: "colors" },
   { hanzi: "黑色", pinyin: "hēi sè", translation: "Черный", category: "colors" },
   { hanzi: "红色", pinyin: "hóng sè", translation: "Красный", category: "colors" },
-  { hanzi: "粉红色", pinyin: "fěn hóng sè", translation: "Розовый", category: "colors" }
+  { hanzi: "粉红色", pinyin: "fěn hóng sè", translation: "Розовый", category: "colors" },
+
+  // Общая лексика
+  { hanzi: "一点一点", pinyin: "yī diǎn yī diǎn", translation: "Чуть-чуть", category: "vocabulary" },
+  { hanzi: "一半一半", pinyin: "yī bàn yī bàn", translation: "50 на 50", category: "vocabulary" },
+  { hanzi: "几", pinyin: "jǐ", translation: "Сколько (?)", category: "vocabulary" },
+  { hanzi: "对", pinyin: "duì", translation: "Правильный, верный", category: "vocabulary" },
+  { hanzi: "对了", pinyin: "duì le", translation: "Кстати", category: "vocabulary" },
+  { hanzi: "是", pinyin: "shì", translation: "Да, быть, являться", category: "vocabulary" },
+  { hanzi: "不", pinyin: "bù", translation: "Нет", category: "vocabulary" },
+  { hanzi: "喜欢", pinyin: "xǐ huān", translation: "Нравится", category: "vocabulary" }
 ];
