@@ -10,7 +10,9 @@ export const CATEGORIES = {
   daily: 'Обычная жизнь',
   colors: 'Цвета',
   vocabulary: 'Общая лексика',
-  countries: 'Страны'
+  countries: 'Страны',
+  food: 'Еда',
+  language: 'Язык'
 };
 
 export const WORDS = [
@@ -82,6 +84,23 @@ export const WORDS = [
   { hanzi: "宝贝", pinyin: "bǎo bèi", translation: "Ребёнок", category: "family" },
   { hanzi: "妈妈", pinyin: "mǎ mǎ", translation: "Мама", category: "family" },
   { hanzi: "爸爸", pinyin: "bà bà", translation: "Папа", category: "family" },
+  { hanzi: "父亲", pinyin: "fù qīn", translation: "Отец", category: "family" },
+  { hanzi: "母亲", pinyin: "mǔ qīn", translation: "Мать", category: "family" },
+  { hanzi: "父母", pinyin: "fù mǔ", translation: "Родители", category: "family" },
+  { hanzi: "孩子", pinyin: "hái zǐ", translation: "Дети", category: "family" },
+  { hanzi: "女孩子", pinyin: "nǚ hái zǐ", translation: "Девочка", category: "family" },
+  { hanzi: "男孩子", pinyin: "nán hái zǐ", translation: "Мальчик", category: "family" },
+  { hanzi: "女儿", pinyin: "nǚ ér", translation: "Дочь", category: "family" },
+  { hanzi: "儿子", pinyin: "ér zǐ", translation: "Сын", category: "family" },
+  { hanzi: "丈夫", pinyin: "zhàng fū", translation: "Муж", category: "family" },
+  { hanzi: "妻子", pinyin: "qī zǐ", translation: "Жена", category: "family" },
+  { hanzi: "老公", pinyin: "lǎo gōng", translation: "Муж (разг.)", category: "family" },
+  { hanzi: "老婆", pinyin: "lǎo pó", translation: "Жена (разг.)", category: "family" },
+  { hanzi: "奶奶", pinyin: "nǎi nǎi", translation: "Бабушка по папе", category: "family" },
+  { hanzi: "爷爷", pinyin: "yé yé", translation: "Дедушка по папе", category: "family" },
+  { hanzi: "姥姥", pinyin: "lǎo lǎo", translation: "Бабушка по маме", category: "family" },
+  { hanzi: "姥爷", pinyin: "lǎo yé", translation: "Дедушка по маме", category: "family" },
+  { hanzi: "独生", pinyin: "dú shēng", translation: "Единственный ребёнок", category: "family" },
 
   // Дата
   { hanzi: "日期", pinyin: "rì qī", translation: "Дата", category: "date" },
@@ -159,5 +178,15 @@ export const WORDS = [
   { hanzi: "哪里哪里", pinyin: "nǎ li nǎ li", translation: "Да ладно тебе", category: "vocabulary" },
   { hanzi: "那儿", pinyin: "nà ér", translation: "Там, туда", category: "vocabulary" },
   { hanzi: "住在", pinyin: "zhù zài", translation: "Жить в", category: "vocabulary" },
-  { hanzi: "喜欢", pinyin: "xǐ huān", translation: "Нравится", category: "vocabulary" }
+  { hanzi: "每", pinyin: "měi", translation: "Каждый (регулярность)", category: "vocabulary" },
+  { hanzi: "喜欢", pinyin: "xǐ huān", translation: "Нравится", category: "vocabulary" },
+  { hanzi: "个", pinyin: "gè", translation: "Счётное слово", category: "vocabulary" },
+  { hanzi: "说", pinyin: "shuō", translation: "Говорить, разговаривать", category: "vocabulary" },
+
+  // Еда
+  { hanzi: "香蕉", pinyin: "xiāng jiāo", translation: "Банан", category: "food" },
+
+  // Язык
+  { hanzi: "语言", pinyin: "yǔ yán", translation: "Язык", category: "language" },
+  { hanzi: "俄语", pinyin: "é yǔ", translation: "Русский язык", category: "language" }
 ];
