@@ -3,6 +3,7 @@ import { init as jeopardyInit } from './modules/jeopardy.js';
 import { init as profileInit } from './modules/profile.js';
 import { getCurrentUser, logout, clearCurrentUser, watchAuthState } from './core/storage.js';
 import { init as flashcardsInit } from './modules/flashcards.js';
+import { init as dialoguesInit } from './modules/dialogues.js';
 import { init as settingsInit } from './modules/settings.js';
 import { initFeedbackWidget } from './core/feedback.js';
 import { applySavedSettings } from './core/theme.js';
@@ -20,7 +21,8 @@ const routes = {
   'tests':     testsInit,
   'jeopardy':  jeopardyInit,
   'flashcards': flashcardsInit,
-  'settings':  settingsInit
+  'dialogues':  dialoguesInit,
+  'settings':   settingsInit
 };
 
 let currentCleanup = null;
@@ -83,10 +85,10 @@ function homeView(container) {
             <div>Карточки</div>
             <div>Запоминание слов с помощью флеш-карточек</div>
           </a>
-          <a href="#" class="menu-card" style="opacity: 0.5; cursor: not-allowed;" data-wip="1">
-            <div style="filter: grayscale(1);">✍️</div>
-            <div>Прописи</div>
-            <div>Рукописный ввод иероглифов</div>
+          <a href="#/dialogues" class="menu-card">
+            <div>💬</div>
+            <div>Диалоги</div>
+            <div>Тренировка реальных фраз в формате чата</div>
           </a>
         </div>
       </div>
@@ -94,14 +96,6 @@ function homeView(container) {
   `;
 
   // Инлайн-обработчик заменён на обычный listener: меньше сюрпризов с CSP.
-  const wip = container.querySelector('[data-wip]');
-  if (wip) {
-    wip.addEventListener('click', (e) => {
-      e.preventDefault();
-      alert('Этот раздел находится в разработке! 🚧');
-    });
-  }
-
   const logoutBtn = container.querySelector('#logoutBtnHome');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {
