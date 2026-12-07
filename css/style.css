@@ -22,6 +22,8 @@
   --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.6);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.25); 
+  --scrollbar-track: #0a0610; 
 }
 
 [data-theme="light"] {
@@ -45,13 +47,15 @@
   --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.15);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.2);
+  --scrollbar-track: #f0f0f5; 
 }
 
 /* =========================================================
    БАЗА
    ========================================================= */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; transition: font-size 0.2s ease; }
+html { font-size: 16px; transition: font-size 0.2s ease; background: var(--bg-body);}
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   background: var(--bg-body);
@@ -601,22 +605,29 @@ body.flashcards-active { overflow: hidden !important; }
 /* =========================================================
    СТИЛИЗАЦИЯ СКРОЛЛБАРА
    ========================================================= */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
+  background-color: var(--scrollbar-thumb);
   border-radius: 10px;
+  border: 2px solid transparent; /* Делает скроллбар аккуратным, с отступами */
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--gold);
+  background-color: var(--gold); /* При наведении становится золотым/фиолетовым */
 }
 
 /* =========================================================
@@ -680,4 +691,200 @@ body.flashcards-active { overflow: hidden !important; }
   font-size: 15px;
   color: var(--text-muted);
   font-weight: 500;
+}
+
+/* =========================================================
+   МОДУЛЬ ЧТЕНИЯ
+   ========================================================= */
+.reading-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.reading-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+}
+
+.reading-cover {
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.reading-info {
+  padding: 16px;
+}
+
+.reader-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.reader-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.reader-text-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+.reader-line {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.reader-speaker {
+  font-weight: 800;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.reader-text {
+  color: var(--text-main);
+}
+
+/* Подсветка слов для тултипа */
+.token {
+  cursor: pointer;
+  border-bottom: 1px dashed var(--text-muted);
+  transition: background 0.2s;
+}
+
+.token:hover {
+  background: var(--gold-glow);
+  border-bottom-color: var(--gold);
+}
+
+/* Всплывающая подсказка */
+.word-tooltip {
+  position: fixed;
+  display: none;
+  background: #1e122b;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-lg);
+  z-index: 10000;
+  pointer-events: none;
+}
+
+[data-theme="light"] .word-tooltip {
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Вкладки */
+.reader-tabs {
+  display: flex;
+  background: var(--bg-hover);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.reader-tab-btn {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reader-tab-btn.active {
+  background: var(--bg-panel);
+  color: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.reader-tab-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 200px;
+}
+
+/* Список слов */
+.vocab-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.vocab-item {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+/* Перевод */
+.translation-line {
+  margin-bottom: 12px;
+  display: flex;
+  gap: 10px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* === Стили для пиньиня в тексте === */
+.reader-text {
+  line-height: 2.2; /* Увеличиваем межстрочный интервал, чтобы влез пиньинь */
+}
+
+.token {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  border-bottom: 1px dashed var(--text-muted);
+  transition: background 0.2s;
+}
+
+.token:hover {
+  background: var(--gold-glow);
+  border-bottom-color: var(--gold);
+}
+
+/* Пиньинь по умолчанию скрыт */
+.pinyin {
+  display: none;
+  position: absolute;
+  top: -1.3em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #3a86ff; /* Синий цвет */
+  white-space: nowrap;
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+  pointer-events: none; /* Чтобы не мешал кликам */
+}
+
+/* Показываем пиньинь, если у контейнера есть класс show-pinyin */
+.show-pinyin .pinyin {
+  display: block;
 }

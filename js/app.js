@@ -9,6 +9,8 @@ import { initFeedbackWidget } from './core/feedback.js';
 import { applySavedSettings } from './core/theme.js';
 import { escapeHtml } from './core/utils.js';
 import { init as dictionaryInit } from './modules/dictionary.js';
+import { init as readingInit } from './modules/reading.js';
+
 
 applySavedSettings();
 
@@ -24,6 +26,7 @@ const routes = {
   'flashcards': flashcardsInit,
   'dialogues':  dialoguesInit,
   'dictionary': dictionaryInit,
+  'reading': readingInit,
   'settings':   settingsInit
 };
 
@@ -72,6 +75,16 @@ function homeView(container) {
         </h2>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; width: 100%; max-width: 800px;">
+          <a href="#/dictionary" class="menu-card">
+            <div>📖</div>
+            <div>Словарь</div>
+            <div>Справочник всех слов с поиском</div>
+          </a>
+          <a href="#/flashcards" class="menu-card">
+            <div>🃏</div>
+            <div>Карточки</div>
+            <div>Запоминание слов с помощью флеш-карточек</div>
+          </a>
           <a href="#/tests" class="menu-card">
             <div>📝</div>
             <div>Тесты</div>
@@ -82,20 +95,15 @@ function homeView(container) {
             <div>Своя игра</div>
             <div>Викторина для игры в компании</div>
           </a>
-          <a href="#/flashcards" class="menu-card">
-            <div>🃏</div>
-            <div>Карточки</div>
-            <div>Запоминание слов с помощью флеш-карточек</div>
-          </a>
           <a href="#/dialogues" class="menu-card">
             <div>💬</div>
             <div>Диалоги</div>
             <div>Тренировка реальных фраз в формате чата</div>
           </a>
-              <a href="#/dictionary" class="menu-card">
+          <a href="#/reading" class="menu-card">
             <div>📖</div>
-            <div>Словарь</div>
-            <div>Справочник всех слов с поиском</div>
+            <div>Чтение</div>
+            <div>Интерактивные тексты с переводом</div>
           </a>
         </div>
       </div>
