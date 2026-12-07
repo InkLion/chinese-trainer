@@ -8,6 +8,7 @@ import { init as settingsInit } from './modules/settings.js';
 import { initFeedbackWidget } from './core/feedback.js';
 import { applySavedSettings } from './core/theme.js';
 import { escapeHtml } from './core/utils.js';
+import { init as dictionaryInit } from './modules/dictionary.js';
 
 applySavedSettings();
 
@@ -22,6 +23,7 @@ const routes = {
   'jeopardy':  jeopardyInit,
   'flashcards': flashcardsInit,
   'dialogues':  dialoguesInit,
+  'dictionary': dictionaryInit,
   'settings':   settingsInit
 };
 
@@ -89,6 +91,11 @@ function homeView(container) {
             <div>💬</div>
             <div>Диалоги</div>
             <div>Тренировка реальных фраз в формате чата</div>
+          </a>
+              <a href="#/dictionary" class="menu-card">
+            <div>📖</div>
+            <div>Словарь</div>
+            <div>Справочник всех слов с поиском</div>
           </a>
         </div>
       </div>

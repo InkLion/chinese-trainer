@@ -223,6 +223,21 @@ function startGame(container, words) {
   });
 
   function renderCard(zone, word, origin) {
+    // АДАПТИВНЫЙ РАЗМЕР ШРИФТА
+    const textLength = word.hanzi.length;
+    let fontSize = '5.5rem'; // Для 1-2 иероглифов (очень крупно)
+    let lineHeight = '1.1';
+
+    if (textLength === 3) {
+      fontSize = '4rem';     // Для 3 иероглифов
+      lineHeight = '1.2';
+    } else if (textLength === 4) {
+      fontSize = '3.2rem';   // Для 4 иероглифов (половина, половина)
+      lineHeight = '1.2';
+    } else if (textLength > 4) {
+      fontSize = '2.4rem';   // Для 5+ иероглифов (предложения)
+      lineHeight = '1.3';
+    }
     const startX = origin === 'left' ? '-150px' : '150px';
 
     zone.innerHTML = `
