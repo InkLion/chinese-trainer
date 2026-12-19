@@ -1,8 +1,9 @@
 // js/modules/settings.js
-import { getSettings, applyTheme, applyFontSize } from '../core/theme.js';
+import { getSettings, applyTheme, applyFontSize, getSpeechRate, setSpeechRate } from '../core/theme.js';
 
 export function init(container) {
   const { theme: currentTheme, fontSize: currentFontSize } = getSettings();
+  const currentSpeechRate = getSpeechRate();
 
   container.innerHTML = `
     <div style="min-height: 80vh; padding: 20px; animation: fadeIn 0.4s ease-out;">
@@ -23,6 +24,14 @@ export function init(container) {
           <button type="button" id="font-small" class="opt ${currentFontSize === '14' ? 'correct' : ''}" style="flex: 1; justify-content: center; text-align: center; font-size: 14px;">Мелкий</button>
           <button type="button" id="font-normal" class="opt ${currentFontSize === '16' ? 'correct' : ''}" style="flex: 1; justify-content: center; text-align: center; font-size: 16px;">Обычный</button>
           <button type="button" id="font-large" class="opt ${currentFontSize === '18' ? 'correct' : ''}" style="flex: 1; justify-content: center; text-align: center; font-size: 18px;">Крупный</button>
+        </div>
+
+        <h3 style="margin-top: 24px;">Скорость речи</h3>
+        <div style="display: flex; align-items: center; gap: 12px; margin-top: 10px;">
+          <span style="font-size: 14px; color: var(--text-muted); min-width: 40px;">Медленнее</span>
+          <input type="range" id="speechRateSlider" min="0.3" max="2.0" step="0.1" value="${currentSpeechRate}" style="flex: 1; accent-color: var(--gold);">
+          <span id="speechRateValue" style="font-size: 16px; font-weight: bold; color: var(--gold); min-width: 45px; text-align: right;">${currentSpeechRate}</span>
+          <span style="font-size: 14px; color: var(--text-muted); min-width: 50px;">Быстрее</span>
         </div>
       </div>
     </div>
@@ -47,6 +56,16 @@ export function init(container) {
   container.querySelector('#font-small').addEventListener('click', () => setFontSize('14'));
   container.querySelector('#font-normal').addEventListener('click', () => setFontSize('16'));
   container.querySelector('#font-large').addEventListener('click', () => setFontSize('18'));
+
+  // Ползунок скорости речи
+  const rateSlider = container.querySelector('#speechRateSlider');
+  const rateValue = container.querySelector('#speechRateValue');
+
+  rateSlider.addEventListener('input', (e) => {
+    const rate = parseFloat(e.target.value);
+    setSpeechRate(rate);
+    rateValue.textContent = rate.toFixed(1);
+  });
 
   return () => {};
 }

@@ -1,5 +1,6 @@
 // js/modules/dictionary.js
 import { WORDS, CATEGORIES } from '../data/words.js';
+import { speak } from './speech.js';
 
 // Вспомогательная функция: убирает тоны (диакритику), пробелы и приводит к нижнему регистру
 function normalizeSearchText(str) {
@@ -92,7 +93,10 @@ export function init(container) {
     grid.innerHTML = filtered.map(word => `
       <div class="dict-card">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-          <div class="dict-hanzi">${word.hanzi}</div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="dict-hanzi">${word.hanzi}</div>
+            <button class="speak-btn" data-text="${word.hanzi}" aria-label="Произнести ${word.hanzi}" title="Произнести" style="font-size: 18px; background: transparent; border: none; cursor: pointer; padding: 2px; transition: transform 0.15s;">🔊</button>
+          </div>
           <div class="badge" style="background: var(--bg-hover); color: var(--text-muted); font-size: 11px;">
             ${CATEGORIES[word.category] || word.category}
           </div>

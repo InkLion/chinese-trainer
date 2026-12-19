@@ -1,4 +1,5 @@
 // js/modules/flashcards.js
+import { speak } from './speech.js';
 import { WORDS, CATEGORIES } from '../data/words.js';
 import { shuffle } from '../core/utils.js';
 
@@ -20,10 +21,10 @@ function playSwish() {
 
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.1);
+    osc.frequency.exponentialRampToValueTime(200, audioCtx.currentTime + 0.1);
 
     gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+    gain.gain.exponentialRampToValueTime(0.001, audioCtx.currentTime + 0.1);
 
     osc.connect(gain);
     gain.connect(audioCtx.destination);
@@ -146,17 +147,21 @@ function startGame(container, words) {
         </div>
       </div>
 
-      <!-- Кнопка Перевернуть -->
+      <!-- Панель управления: озвучка + переворот -->
       <div class="fc-controls" id="controls">
+        <button type="button" id="speakCardBtn" class="speak-card-btn" title="Произнести" aria-label="Произнести">🔊</button>
         <button type="button" id="flipBtn" class="primary" style="max-width: 200px;">Перевернуть</button>
       </div>
     </div>
   `;
 
+  let cardSpeakText = '';
+
   const deckLeft = container.querySelector('#deckLeft');
   const deckRight = container.querySelector('#deckRight');
   const activeZone = container.querySelector('#activeZone');
   const flipBtn = container.querySelector('#flipBtn');
+  const speakCardBtn = container.querySelector('#speakCardBtn');
   const controls = container.querySelector('#controls');
   const cardsLeftEl = container.querySelector('#cardsLeft');
 
@@ -174,6 +179,18 @@ function startGame(container, words) {
     controls.style.pointerEvents = visible ? 'auto' : 'none';
   }
 
+  function updateSpeakButton() {
+    if (currentWord) {
+      cardSpeakText = currentWord.hanzi;
+      speakCardBtn.style.opacity = '1';
+      speakCardBtn.style.pointerEvents = 'auto';
+    } else {
+      cardSpeakText = '';
+      speakCardBtn.style.opacity = '0.3';
+      speakCardBtn.style.pointerEvents = 'none';
+    }
+  }
+
   deckLeft.addEventListener('click', () => {
     if (busy || currentWord) return;
     if (mainDeck.length === 0) return;
@@ -185,6 +202,7 @@ function startGame(container, words) {
 
     playSwish();
     renderCard(activeZone, currentWord, 'left');
+    updateSpeakButton();
     setControlsVisible(true);
   });
 
@@ -207,7 +225,17 @@ function startGame(container, words) {
 
     playSwish();
     renderCard(activeZone, currentWord, 'right');
+    updateSpeakButton();
     setControlsVisible(true);
+  });
+
+  // Кнопка озвучки в панели управления (не внутри карточки — не триггерит перелистывание)
+  speakCardBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (cardSpeakText) {
+      speak(cardSpeakText);
+    }
   });
 
   flipBtn.addEventListener('click', () => {
@@ -242,6 +270,10 @@ function startGame(container, words) {
 
     zone.innerHTML = `
       <div class="flashcard-inner" style="
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
         transform-style: preserve-3d;
         width: 100%; height: 100%; position: relative;
@@ -270,7 +302,9 @@ function startGame(container, words) {
     });
 
     inner.style.cursor = 'pointer';
-    inner.addEventListener('click', () => {
+    inner.addEventListener('click', (e) => {
+      // Игнорируем клики из панели управления (на всякий случай)
+      if (e.target.closest('#controls')) return;
       // Запоминаем карточку в замыкании: currentWord мог измениться,
       // пока шла анимация, и в doneDeck раньше попадал null.
       const word = currentWord;
@@ -292,6 +326,7 @@ function startGame(container, words) {
         }
         zone.innerHTML = '';
         setControlsVisible(false);
+        updateSpeakButton();
         updateDeckVisuals(deckRight, doneDeck.length);
 
         if (mainDeck.length === 0) {
