@@ -54,10 +54,17 @@ function renderSetup(container) {
         <p class="subtitle" style="text-align: center; margin-bottom: 24px;">Выберите категории или включите блиц</p>
 
         <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
-          <label style="display: flex; align-items: center; gap: 10px; font-size: 16px; cursor: pointer; background: var(--bg-card); padding: 12px; border-radius: 10px; border: 1px solid var(--border-color);">
+          <label id="blitzRow" style="display: flex; align-items: center; gap: 10px; font-size: 16px; cursor: pointer; background: var(--bg-card); padding: 12px; border-radius: 10px; border: 1px solid var(--border-color);">
             <input type="checkbox" id="blitzMode" style="width: 20px; height: 20px; accent-color: var(--gold);">
-            <b>Блиц-режим (случайные 20 слов)</b>
+            <b>Блиц-режим</b>
           </label>
+
+          <div id="blitzOptions" style="display: none; gap: 8px; margin-top: -4px;">
+            <button type="button" class="blitz-opt" data-count="20">20</button>
+            <button type="button" class="blitz-opt" data-count="30">30</button>
+            <button type="button" class="blitz-opt" data-count="40">40</button>
+            <button type="button" class="blitz-opt" data-count="50">50</button>
+          </div>
 
           <div id="categoryList" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             ${Object.entries(CATEGORIES).map(([key, name]) => `
@@ -75,14 +82,31 @@ function renderSetup(container) {
   `;
 
   const blitzCb = container.querySelector('#blitzMode');
+  const blitzOptions = container.querySelector('#blitzOptions');
   const catLabels = container.querySelectorAll('.cat-label');
+  let blitzCount = 20; // по умолчанию
 
   blitzCb.addEventListener('change', (e) => {
-    // Раньше здесь сбрасывались все галочки категорий, и после выключения
-    // блица пользователь терял свой выбор. Теперь только блокируем ввод.
+    // Блокируем категории при блице и показываем/скрываем кнопки выбора количества
     catLabels.forEach((label) => {
       label.style.opacity = e.target.checked ? '0.4' : '1';
       label.style.pointerEvents = e.target.checked ? 'none' : 'auto';
+    });
+    blitzOptions.style.display = e.target.checked ? 'flex' : 'none';
+  });
+
+  // Выбор количества слов для блица
+  container.querySelectorAll('.blitz-opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      container.querySelectorAll('.blitz-opt').forEach((b) => {
+        b.style.background = '';
+        b.style.borderColor = '';
+        b.style.color = '';
+      });
+      blitzCount = parseInt(btn.dataset.count);
+      btn.style.background = 'var(--gold)';
+      btn.style.borderColor = 'var(--gold)';
+      btn.style.color = '#1a1a2e';
     });
   });
 
@@ -90,7 +114,7 @@ function renderSetup(container) {
     let selectedWords = [];
 
     if (blitzCb.checked) {
-      selectedWords = shuffle(WORDS).slice(0, 20);
+      selectedWords = shuffle(WORDS).slice(0, blitzCount);
     } else {
       const selectedCats = [...container.querySelectorAll('.cat-checkbox:checked')].map((cb) => cb.value);
       if (selectedCats.length === 0) {

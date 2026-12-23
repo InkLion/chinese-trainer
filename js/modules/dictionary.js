@@ -2,6 +2,72 @@
 import { WORDS, CATEGORIES } from '../data/words.js';
 import { speak } from './speech.js';
 
+// === МОДАЛКА КАРТОЧКИ ИЕРОГЛИФА ===
+let modalOverlay = null;
+
+function openCardModal(word) {
+  // Если модалка уже открыта — закрываем
+  if (modalOverlay) {
+    closeCardModal();
+    return;
+  }
+
+  // Динамический размер шрифта в зависимости от количества иероглифов
+  const hanziLen = word.hanzi.length;
+  let modalFontSize = '8rem';
+  if (hanziLen === 3) modalFontSize = '5.5rem';
+  else if (hanziLen === 4) modalFontSize = '4.5rem';
+  else if (hanziLen > 4) modalFontSize = '3rem';
+
+  modalOverlay = document.createElement('div');
+  modalOverlay.className = 'hanzi-modal-overlay';
+  modalOverlay.innerHTML = `
+    <div class="hanzi-modal-card">
+      <button class="hanzi-modal-close" aria-label="Закрыть">✕</button>
+      
+      <div class="hanzi-modal-hanzi" style="font-size:${modalFontSize}">${word.hanzi}</div>
+      
+      <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px;">
+        <div class="hanzi-modal-pinyin">${word.pinyin}</div>
+        <button class="hanzi-modal-speak-btn" aria-label="Произнести ${word.hanzi}" title="Произнести">🔊</button>
+      </div>
+      
+      <div class="hanzi-modal-translation">${word.translation}</div>
+      
+      <div class="hanzi-modal-category">
+        ${CATEGORIES[word.category] || word.category}
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modalOverlay);
+
+  // Закрытие по кнопке ✕
+  modalOverlay.querySelector('.hanzi-modal-close').addEventListener('click', closeCardModal);
+
+  // Закрытие по клику на оверлей (вне карточки)
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeCardModal();
+  });
+
+  // Закрытие по Escape
+  const onKey = (e) => { if (e.key === 'Escape') { closeCardModal(); document.removeEventListener('keydown', onKey); } };
+  document.addEventListener('keydown', onKey);
+
+  // Кнопка озвучки в модалке
+  modalOverlay.querySelector('.hanzi-modal-speak-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    speak(word.hanzi, 0.8);
+  });
+}
+
+function closeCardModal() {
+  if (modalOverlay) {
+    modalOverlay.remove();
+    modalOverlay = null;
+  }
+}
+
 // Вспомогательная функция: убирает тоны (диакритику), пробелы и приводит к нижнему регистру
 function normalizeSearchText(str) {
   return str
@@ -91,22 +157,37 @@ export function init(container) {
     }
 
     grid.innerHTML = filtered.map(word => `
-      <div class="dict-card">
+      <div class="dict-card" data-word-hanzi="${word.hanzi}" data-word-pinyin="${word.pinyin}" data-word-translation="${word.translation}" data-word-category="${word.category}">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <div class="dict-hanzi">${word.hanzi}</div>
-            <button class="speak-btn" data-text="${word.hanzi}" aria-label="Произнести ${word.hanzi}" title="Произнести" style="font-size: 18px; background: transparent; border: none; cursor: pointer; padding: 2px; transition: transform 0.15s;">🔊</button>
-          </div>
+          <div class="dict-hanzi" style="cursor: pointer;">${word.hanzi}</div>
           <div class="badge" style="background: var(--bg-hover); color: var(--text-muted); font-size: 11px;">
             ${CATEGORIES[word.category] || word.category}
           </div>
         </div>
-        <div class="dict-pinyin">${word.pinyin}</div>
+        <div class="dict-pinyin-row">
+          <span class="dict-pinyin">${word.pinyin}</span>
+          <button class="speak-btn dict-speak-btn" data-text="${word.hanzi}" aria-label="Произнести ${word.hanzi}" title="Произнести" style="font-size: 16px; background: transparent; border: none; cursor: pointer; padding: 2px; transition: transform 0.15s;">🔊</button>
+        </div>
         <div class="dict-translation">${word.translation}</div>
       </div>
     `).join('');
+
+    // Клик по иероглифу — открывает карточку
+    grid.querySelectorAll('.dict-hanzi').forEach(hanziEl => {
+      hanziEl.addEventListener('click', () => {
+        const card = hanziEl.closest('.dict-card');
+        if (!card) return;
+        const word = {
+          hanzi: card.dataset.wordHanzi,
+          pinyin: card.dataset.wordPinyin,
+          translation: card.dataset.wordTranslation,
+          category: card.dataset.wordCategory
+        };
+        openCardModal(word);
+      });
+    });
   }
 
   render();
-  return () => {};
+  return () => { closeCardModal(); };
 }
