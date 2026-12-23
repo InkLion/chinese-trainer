@@ -14,7 +14,9 @@ export const CATEGORIES = {
   food: 'Еда',
   language: 'Язык',
   work: 'Работа',
-  names: 'Имена'
+  animals: 'Животные',
+  names: 'Имена',
+  holidays: 'Праздники'
 };
 
 export const WORDS = [
@@ -47,7 +49,7 @@ export const WORDS = [
   { hanzi: "中午", pinyin: "zhōngwǔ", translation: "Обед (12:00 - 14:00)", category: "time" },
   { hanzi: "下午", pinyin: "xiàwǔ", translation: "Днем (14:00 - 18:00)", category: "time" },
   { hanzi: "晚上", pinyin: "wǎnshang", translation: "Вечер (18:00 - 00:00)", category: "time" },
-  { hanzi: "夜里", pinyin: "yèlǐ", translation: "Ночь (00:00 - 5:00", category: "time" },
+  { hanzi: "夜里", pinyin: "yèlǐ", translation: "Ночь (00:00 - 5:00)", category: "time" },
 
   // Знакомство
   { hanzi: "你好", pinyin: "nǐ hǎo", translation: "Привет", category: "greetings" },
@@ -111,6 +113,8 @@ export const WORDS = [
   { hanzi: "姥姥", pinyin: "lǎolao", translation: "Бабушка по маме", category: "family" },
   { hanzi: "姥爷", pinyin: "lǎoye", translation: "Дедушка по маме", category: "family" },
   { hanzi: "独生", pinyin: "dúshēng", translation: "Единственный ребёнок", category: "family" },
+  { hanzi: "兄弟", pinyin: "xiōngdì", translation: "Братья", category: "family" },
+  { hanzi: "姐妹", pinyin: "jiěmèi", translation: "Сёстры", category: "family" },
 
   // Дата
   { hanzi: "日期", pinyin: "rìqī", translation: "Дата", category: "date" },
@@ -147,13 +151,15 @@ export const WORDS = [
   { hanzi: "上学", pinyin: "shàng xué", translation: "Идти в школу", category: "daily" },
   { hanzi: "上班", pinyin: "shàng bān", translation: "Идти на работу", category: "daily" },
   { hanzi: "回家", pinyin: "huí jiā", translation: "Вернуться домой", category: "daily" },
-  { hanzi: "猫", pinyin: "māo", translation: "Кот", category: "daily" },
-  { hanzi: "狗", pinyin: "gǒu", translation: "Собака", category: "daily" },
   { hanzi: "花", pinyin: "huā", translation: "Цветок", category: "daily" },
   { hanzi: "杯子", pinyin: "bēizi", translation: "Кружка", category: "daily" },
   { hanzi: "本子", pinyin: "běnzi", translation: "Тетрадь", category: "daily" },
   { hanzi: "健身房", pinyin: "jiànshēnfáng", translation: "Спортивный зал", category: "daily" },
   { hanzi: "娃娃", pinyin: "wáwa", translation: "Кукла", category: "daily" },
+  { hanzi: "雪", pinyin: "xuě", translation: "Снег", category: "daily" },
+  { hanzi: "下雪", pinyin: "xià xuě", translation: "Снегопад, идёт снег", category: "daily" },
+  { hanzi: "雪花", pinyin: "xuěhuā", translation: "Снежинка", category: "daily" },
+  { hanzi: "照片", pinyin: "zhàopiàn", translation: "Фотография", category: "daily" },
 
   // Цвета
   { hanzi: "色", pinyin: "sè", translation: "Цвет", category: "colors" },
@@ -180,7 +186,7 @@ export const WORDS = [
   { hanzi: "有", pinyin: "yǒu", translation: "Иметь", category: "vocabulary" },
   { hanzi: "谢谢", pinyin: "xièxie", translation: "Спасибо", category: "vocabulary" },
   { hanzi: "不用谢", pinyin: "bùyòng xiè", translation: "Пожалуйста, не за что", category: "vocabulary" },
-  { hanzi: "不好意思", pinyin: "bùhǎoyìsi", translation: "Извините, прошу прощения", category: "vocabulary" },
+  { hanzi: "不好意思", pinyin: "bù hǎoyìsi", translation: "Извините, прошу прощения", category: "vocabulary" },
   { hanzi: "对不起", pinyin: "duìbuqǐ", translation: "Извините", category: "vocabulary" },
   { hanzi: "没事", pinyin: "méishì", translation: "Ничего страшного", category: "vocabulary" },
   { hanzi: "晚安", pinyin: "wǎn'ān", translation: "Спокойной ночи", category: "vocabulary" },
@@ -193,7 +199,7 @@ export const WORDS = [
   { hanzi: "那儿", pinyin: "nàr", translation: "Там, туда", category: "vocabulary" },
   { hanzi: "住", pinyin: "zhù", translation: "Жить", category: "vocabulary" },
   { hanzi: "每", pinyin: "měi", translation: "Каждый (регулярность)", category: "vocabulary" },
-  { hanzi: "喜欢", pinyin: "xǐhuān", translation: "Нравится", category: "vocabulary" },
+  { hanzi: "喜欢", pinyin: "xǐhuan", translation: "Нравится", category: "vocabulary" },
   { hanzi: "个", pinyin: "gè", translation: "Счётное слово", category: "vocabulary" },
   { hanzi: "说", pinyin: "shuō", translation: "Говорить, разговаривать", category: "vocabulary" },
   { hanzi: "好", pinyin: "hǎo", translation: "Хорошо, хороший", category: "vocabulary" },
@@ -206,6 +212,12 @@ export const WORDS = [
   { hanzi: "人", pinyin: "rén", translation: "Человек", category: "vocabulary" },
   { hanzi: "但是", pinyin: "dànshì", translation: "Но, однако", category: "vocabulary" },
   { hanzi: "做", pinyin: "zuò", translation: "Делать, готовить", category: "vocabulary" },
+  { hanzi: "开心", pinyin: "kāixīn", translation: "Быть счастливым, радоваться", category: "vocabulary" },
+  { hanzi: "凡是", pinyin: "fánshì", translation: "Каждый, все", category: "vocabulary" },
+  { hanzi: "一切", pinyin: "yīqiè", translation: "Всё", category: "vocabulary" },
+  { hanzi: "想要", pinyin: "xiǎngyào", translation: "Хотеть", category: "vocabulary" },
+  { hanzi: "堆", pinyin: "duī", translation: "Куча", category: "vocabulary" },
+  { hanzi: "字", pinyin: "zì", translation: "Слово, иероглиф", category: "vocabulary" },
 
   // Еда
   { hanzi: "水果", pinyin: "shuǐguǒ", translation: "Фрукты", category: "food" },
@@ -238,6 +250,16 @@ export const WORDS = [
   { hanzi: "课", pinyin: "kè", translation: "Урок", category: "work" },
   { hanzi: "记者", pinyin: "jìzhě", translation: "Журналист", category: "work" },
   { hanzi: "警察", pinyin: "jǐngchá", translation: "Полицейский", category: "work" },
+  { hanzi: "导游", pinyin: "dǎoyóu", translation: "Экскурсовод", category: "work" },
+  { hanzi: "宇航员", pinyin: "yǔhángyuán", translation: "Космонавт", category: "work" },
+  { hanzi: "律师", pinyin: "lǜshī", translation: "Юрист", category: "work" },
+  { hanzi: "厨师", pinyin: "chúshī", translation: "Повар", category: "work" },
+  { hanzi: "秘书", pinyin: "mìshū", translation: "Секретарь", category: "work" },
+  { hanzi: "工程师", pinyin: "gōngchéngshī", translation: "Инженер", category: "work" },
+  { hanzi: "服务员", pinyin: "fúwùyuán", translation: "Официант, обслуга", category: "work" },
+  { hanzi: "农场主", pinyin: "nóngchǎngzhǔ", translation: "Фермер", category: "work" },
+  { hanzi: "修理工", pinyin: "xiūlǐgōng", translation: "Механик", category: "work" },
+  { hanzi: "理发师", pinyin: "lǐfàshī", translation: "Парикмахер", category: "work" },
 
   // Страны
   { hanzi: "国", pinyin: "guó", translation: "Страна", category: "countries" },
@@ -253,7 +275,7 @@ export const WORDS = [
   { hanzi: "澳大利亚", pinyin: "àodàlìyà", translation: "Австралия", category: "countries" },
   { hanzi: "澳大利亚人", pinyin: "àodàlìyàrén", translation: "Австралиец", category: "countries" },
   { hanzi: "悉尼", pinyin: "xīní", translation: "Сидней", category: "countries" },
-  { hanzi: "墨尔本", pinyin: "mò`ěrběn", translation: "Мельбурн", category: "countries" },
+  { hanzi: "墨尔本", pinyin: "mò'ěrběn", translation: "Мельбурн", category: "countries" },
   { hanzi: "俄罗斯", pinyin: "éluósī", translation: "Россия", category: "countries" },
   { hanzi: "俄罗斯人", pinyin: "éluósīrén", translation: "Россиянин", category: "countries" },
   { hanzi: "莫斯科", pinyin: "mòsīkē", translation: "Москва", category: "countries" },
@@ -270,14 +292,28 @@ export const WORDS = [
   { hanzi: "新西兰", pinyin: "xīnxīlán", translation: "Новая Зеландия", category: "countries" },
   { hanzi: "墨西哥", pinyin: "mòxīgē", translation: "Мексика", category: "countries" },
   { hanzi: "肯尼亚", pinyin: "kěnníyà", translation: "Кения", category: "countries" },
-  { hanzi: "泰国", pinyin: "tàiguó", translation: "Тайланд", category: "countries" },
+  { hanzi: "泰国", pinyin: "tàiguó", translation: "Таиланд", category: "countries" },
   { hanzi: "埃及", pinyin: "āijí", translation: "Египет", category: "countries" },
   { hanzi: "新加坡", pinyin: "xīnjiāpō", translation: "Сингапур", category: "countries" },
   { hanzi: "印度", pinyin: "yìndù", translation: "Индия", category: "countries" },
+
+  // Животные
+  { hanzi: "猫", pinyin: "māo", translation: "Кот", category: "animals" },
+  { hanzi: "狗", pinyin: "gǒu", translation: "Собака", category: "animals" },
+  { hanzi: "羊", pinyin: "yáng", translation: "Коза, овца", category: "animals" },
+  { hanzi: "鸡", pinyin: "jī", translation: "Курица, петух", category: "animals" },
+  { hanzi: "猪", pinyin: "zhū", translation: "Свинья", category: "animals" },
+  { hanzi: "牛", pinyin: "niú", translation: "Корова, скот", category: "animals" },
 
   // Имена
   { hanzi: "伊万", pinyin: "yīwàn", translation: "Иван", category: "names" },
   { hanzi: "史蒂夫", pinyin: "shǐdìfū", translation: "Стив", category: "names" },
   { hanzi: "永民", pinyin: "yǒngmín", translation: "Ёнмин", category: "names" },
-  { hanzi: "王玉", pinyin: "wáng yù", translation: "Ван Юй", category: "names" }
+  { hanzi: "王玉", pinyin: "wáng yù", translation: "Ван Юй", category: "names" },
+
+  // Праздники
+  { hanzi: "新年", pinyin: "xīnnián", translation: "Новый год", category: "holidays" },
+  { hanzi: "新年好", pinyin: "xīnnián hǎo", translation: "С новый год", category: "holidays" },
+  { hanzi: "雪人", pinyin: "xuěrén", translation: "Снеговик", category: "holidays" },
+  { hanzi: "堆雪人", pinyin: "duī xuěrén", translation: "Лепить снеговика", category: "holidays" }
 ];

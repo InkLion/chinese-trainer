@@ -6,65 +6,335 @@ export const READINGS = [
     titleRu: "Делаем покупки",
     titleZh: "买东西",
     tags: ["HSK1", "История"],
-    // Используем заглушку для картинки в стиле сайта
     cover: "https://placehold.co/600x400/2c1533/f4c430?text=买东西",
     text: [
-      { speaker: "A", text: "先生，你想买什么？" },
-      { speaker: "B", text: "我很渴，有喝的东西吗？" },
-      { speaker: "A", text: "有。我们有水、茶、牛奶、咖啡、啤酒，你想喝什么？" },
-      { speaker: "B", text: "我要一瓶啤酒。" },
-      { speaker: "A", text: "好的，还要什么？" },
-      { speaker: "B", text: "我也买些吃的东西吧。" },
-      { speaker: "A", text: "没问题。我们有米饭、面条，也有面包，你想要哪个？" },
-      { speaker: "B", text: "一个面包。一共多少钱？" },
-      { speaker: "A", text: "啤酒三块五，面包十块，一共十三块五。" },
-      { speaker: "B", text: "好的，给你钱。" }
+      { speaker: "A", text: "你好！你想买什么？" },
+      { speaker: "B", text: "我想买水果，你有香蕉吗？" },
+      { speaker: "A", text: "有，我们有香蕉、水、茶。你要什么？" },
+      { speaker: "B", text: "我要两个香蕉，一杯茶。" },
+      { speaker: "A", text: "好的，还要别的吗？" },
+      { speaker: "B", text: "不用了，谢谢！" },
+      { speaker: "A", text: "两个香蕉三块，一杯茶十块，一共十三块。" },
+      { speaker: "B", text: "好的，给你钱。谢谢！" },
+      { speaker: "A", text: "不用谢！" }
     ],
-    // Словарь для всплывающих подсказок
     dictionary: {
-      "先生": { pinyin: "xiān sheng", ru: "господин" },
-      "什么": { pinyin: "shén me", ru: "что" },
-      "渴": { pinyin: "kě", ru: "жаждать" },
-      "东西": { pinyin: "dōng xi", ru: "вещь" },
-      "牛奶": { pinyin: "niú nǎi", ru: "молоко" },
-      "咖啡": { pinyin: "kā fēi", ru: "кофе" },
-      "啤酒": { pinyin: "pí jiǔ", ru: "пиво" },
-      "瓶": { pinyin: "píng", ru: "бутылка" },
-      "米饭": { pinyin: "mǐ fàn", ru: "рис" },
-      "面条": { pinyin: "miàn tiáo", ru: "лапша" },
-      "面包": { pinyin: "miàn bāo", ru: "хлеб" },
-      "多少": { pinyin: "duō shao", ru: "сколько" },
-      "钱": { pinyin: "qián", ru: "деньги" }
+      "什么": { pinyin: "shénme", ru: "что, какой" },
+      "水果": { pinyin: "shuǐguǒ", ru: "фрукты" },
+      "香蕉": { pinyin: "xiāngjiāo", ru: "банан" },
+      "茶": { pinyin: "chá", ru: "чай" },
+      
+      "两": { pinyin: "liǎng", ru: "два (искл.)" },
+      "杯": { pinyin: "bēi", ru: "чашка, стакан" },
+      "还": { pinyin: "hái", ru: "ещё, все ещё" },
+      "水": { pinyin: "shuǐ", ru: "вода" },
+      
+      "钱": { pinyin: "qián", ru: "деньги" },
+      "谢谢": { pinyin: "xièxie", ru: "спасибо" },
+      "不用谢": { pinyin: "bùyòng xiè", ru: "пожалуйста, не за что" }
     },
-    // Список слов для вкладки "Заметки"
     vocabulary: [
-      { word: "渴", pinyin: "kě", translation: "жаждать, хотеть пить" },
-      { word: "牛奶", pinyin: "niú nǎi", translation: "молоко" },
-      { word: "咖啡", pinyin: "kā fēi", translation: "кофе" },
-      { word: "啤酒", pinyin: "pí jiǔ", translation: "пиво" },
-      { word: "瓶", pinyin: "píng", translation: "счетное слово для бутылок" },
-      { word: "还", pinyin: "hái", translation: "еще, все еще" },
-      { word: "也", pinyin: "yě", translation: "тоже, также" },
-      { word: "面条", pinyin: "miàn tiáo", translation: "лапша" },
-      { word: "面包", pinyin: "miàn bāo", translation: "хлеб" },
-      { word: "一共", pinyin: "yī gòng", translation: "всего, итого" }
+      { word: "水果", pinyin: "shuǐguǒ", translation: "фрукты" },
+      { word: "香蕉", pinyin: "xiāngjiāo", translation: "банан" },
+      { word: "茶", pinyin: "chá", translation: "чай" },
+      { word: "水", pinyin: "shuǐ", translation: "вода" },
+      { word: "两", pinyin: "liǎng", translation: "два (исключение)" },
+      { word: "杯", pinyin: "bēi", translation: "чашка, стакан" },
+      { word: "还", pinyin: "hái", translation: "ещё, все ещё" },
+      
     ],
-    // Перевод для вкладки "Перевод"
     translation: [
-      { speaker: "A", text: "Господин, что вы хотите купить?" },
-      { speaker: "B", text: "Я очень хочу пить, у вас есть что-нибудь попить?" },
-      { speaker: "A", text: "Есть. У нас есть вода, чай, молоко, кофе, пиво, что бы вы хотели выпить?" },
-      { speaker: "B", text: "Я хочу бутылку пива." },
-      { speaker: "A", text: "Хорошо, что еще вы хотите?" },
-      { speaker: "B", text: "Я еще куплю что-нибудь поесть." },
-      { speaker: "A", text: "Без проблем. У нас есть рис, лапша, а еще есть хлеб, что бы вы хотели?" },
-      { speaker: "B", text: "Хлеб. Сколько стоит?" },
-      { speaker: "A", text: "Пиво стоит 3.5 юаня, хлеб — 10 юаней, и всего 13.5 юаней." },
-      { speaker: "B", text: "Хорошо, держите деньги." }
+      { speaker: "A", text: "Привет! Что ты хочешь купить?" },
+      { speaker: "B", text: "Я хочу купить фрукты, у тебя есть бананы?" },
+      { speaker: "A", text: "Есть, у нас есть бананы, вода, чай. Что тебе нужно?" },
+      { speaker: "B", text: "Два банана, чашку чая." },
+      { speaker: "A", text: "Хорошо, ещё что-нибудь?" },
+      { speaker: "B", text: "Нет, спасибо!" },
+      { speaker: "A", text: "Два банана — три юаня, чашка чая — десять юаней. Вместе тринадцать." },
+      { speaker: "B", text: "Хорошо, вот деньги. Спасибо!" },
+      { speaker: "A", text: "Не за что!" }
     ]
   },
 
-  // === ТЕКСТ 2: Знакомство ===
+  // === ТЕКСТ 2: Семья и животные ===
+  {
+    id: "family-animals",
+    titleRu: "Семья и животные",
+    titleZh: "家人和动物",
+    tags: ["HSK1", "Диалог"],
+    cover: "https://placehold.co/600x400/2c1533/f4c430?text=家人和动物",
+    text: [
+      { speaker: "A", text: "你家有几口人？" },
+      { speaker: "B", text: "我家有五口人：爸爸、妈妈、哥哥、妹妹和我。" },
+      { speaker: "A", text: "你哥哥有孩子吗？" },
+      { speaker: "B", text: "没有，他还没有结婚。他有两只狗。" },
+      { speaker: "A", text: "你家养什么动物？" },
+      { speaker: "B", text: "我家有猫、鸡和牛。我妹妹喜欢猫，她每天跟猫玩。" },
+      { speaker: "A", text: "真有意思！我也想要一只猫。" },
+      { speaker: "B", text: "你有兄弟吗？" },
+      { speaker: "A", text: "没有，我没有兄弟姐妹。但是我有很多朋友。" }
+    ],
+    dictionary: {
+      "家": { pinyin: "jiā", ru: "дом, семья" },
+      "口": { pinyin: "kǒu", ru: "счетное слово для людей в семье" },
+      "有": { pinyin: "yǒu", ru: "иметь" },
+      "妈妈": { pinyin: "māma", ru: "мама" },
+      "爸爸": { pinyin: "bàba", ru: "папа" },
+      "哥哥": { pinyin: "gēge", ru: "старший брат" },
+      "妹妹": { pinyin: "mèimei", ru: "младшая сестра" },
+      "孩子": { pinyin: "háizi", ru: "ребёнок, дети" },
+      "结婚": { pinyin: "jiéhūn", ru: "жениться, выходить замуж" },
+      "狗": { pinyin: "gǒu", ru: "собака" },
+      "养": { pinyin: "yǎng", ru: "разводить, содержать (животных)" },
+      "猫": { pinyin: "māo", ru: "кот, кошка" },
+      "鸡": { pinyin: "jī", ru: "курица, петух" },
+      "牛": { pinyin: "niú", ru: "корова, скот" },
+      "喜欢": { pinyin: "xǐhuan", ru: "нравится" },
+      "每天": { pinyin: "měitiān", ru: "каждый день" },
+      "玩": { pinyin: "wán", ru: "играть" },
+      "也": { pinyin: "yě", ru: "тоже, также" },
+      "想要": { pinyin: "xiǎngyào", ru: "хотеть" },
+      "只": { pinyin: "zhī", ru: "счетное слово для животных" },
+      "兄弟": { pinyin: "xiōngdì", ru: "братья" },
+      "兄弟姐妹": { pinyin: "xiōngdì jiěmèi", ru: "братья и сёстры" },
+      "朋友": { pinyin: "péngyou", ru: "друг" }
+    },
+    vocabulary: [
+      { word: "家", pinyin: "jiā", translation: "дом, семья" },
+      { word: "口", pinyin: "kǒu", translation: "счетное слово для людей в семье" },
+      { word: "哥哥", pinyin: "gēge", translation: "старший брат" },
+      { word: "妹妹", pinyin: "mèimei", translation: "младшая сестра" },
+      { word: "孩子", pinyin: "háizi", translation: "ребёнок, дети" },
+      { word: "狗", pinyin: "gǒu", translation: "собака" },
+      { word: "养", pinyin: "yǎng", translation: "разводить, содержать" },
+      { word: "猫", pinyin: "māo", translation: "кот, кошка" },
+      { word: "鸡", pinyin: "jī", translation: "курица, петух" },
+      { word: "牛", pinyin: "niú", translation: "корова, скот" },
+      { word: "喜欢", pinyin: "xǐhuan", translation: "нравится" },
+      { word: "每天", pinyin: "měitiān", translation: "каждый день" },
+      { word: "想要", pinyin: "xiǎngyào", translation: "хотеть" },
+      { word: "兄弟", pinyin: "xiōngdì", translation: "братья" }
+    ],
+    translation: [
+      { speaker: "A", text: "Сколько человек в твоей семье?" },
+      { speaker: "B", text: "В моей семье пять человек: папа, мама, старший брат, младшая сестра и я." },
+      { speaker: "A", text: "У твоего старшего брата есть дети?" },
+      { speaker: "B", text: "Нет, он ещё не женат. У него две собаки." },
+      { speaker: "A", text: "Каких животных ты держишь дома?" },
+      { speaker: "B", text: "У нас есть коты, куры и корова. Моя младшая сестра любит котов, она каждый день играет с ними." },
+      { speaker: "A", text: "Очень интересно! Я тоже хочу завести кота." },
+      { speaker: "B", text: "У тебя есть братья?" },
+      { speaker: "A", text: "Нет, у меня нет ни братьев, ни сестёр. Но у меня много друзей." }
+    ]
+  },
+
+  // === ТЕКСТ 3: Новый год ===
+  {
+    id: "new-year",
+    titleRu: "Новый год",
+    titleZh: "新年",
+    tags: ["HSK1", "Диалог"],
+    cover: "https://placehold.co/600x400/2c1533/f4c430?text=新年",
+    text: [
+      { speaker: "A", text: "新年快乐！" },
+      { speaker: "B", text: "新年好！下雪了吗？" },
+      { speaker: "A", text: "下了，外面全是雪。雪花很漂亮！" },
+      { speaker: "B", text: "真的吗？那我们一起去堆雪人吧！" },
+      { speaker: "A", text: "好主意！你今年多大了？" },
+      { speaker: "B", text: "我二十三岁。你呢？" },
+      { speaker: "A", text: "我二十五岁。新年你有什么计划？" },
+      { speaker: "B", text: "我想跟朋友一起拍照，一定会很开心！" },
+      { speaker: "A", text: "我也想去北京看雪。你有在北京看雪的照片吗？" },
+      { speaker: "B", text: "没有今年的照片，但是我有去年在北京看雪的照片。你看！" }
+    ],
+    dictionary: {
+      "新年": { pinyin: "xīnnián", ru: "новый год" },
+      "好": { pinyin: "hǎo", ru: "хороший, хорошо" },
+      "下": { pinyin: "xià", ru: "падать (о снеге/дожде)" },
+      "雪": { pinyin: "xuě", ru: "снег" },
+      "外面": { pinyin: "wàimiàn", ru: "на улице, снаружи" },
+      "全": { pinyin: "quán", ru: "весь, полностью" },
+      "雪花": { pinyin: "xuěhuā", ru: "снежинка" },
+      "漂亮": { pinyin: "piàoliang", ru: "красивый" },
+      "真的": { pinyin: "zhēnde", ru: "правда, действительно" },
+      "那": { pinyin: "nà", ru: "тогда, тот" },
+      "一起": { pinyin: "yīqǐ", ru: "вместе" },
+      "堆雪人": { pinyin: "duī xuěrén", ru: "лепить снеговика" },
+      "主意": { pinyin: "zhǔyi", ru: "идея, план" },
+      "年": { pinyin: "nián", ru: "год" },
+      "多": { pinyin: "duō", ru: "сколько (вопрос)" },
+      "岁": { pinyin: "suì", ru: "лет (возраст)" },
+      "计划": { pinyin: "jìhuà", ru: "план" },
+      "跟": { pinyin: "gēn", ru: "с, вместе с" },
+      "拍照": { pinyin: "pāi zhào", ru: "делать фото" },
+      "开心": { pinyin: "kāixīn", ru: "быть счастливым" },
+      "去年": { pinyin: "qùnián", ru: "прошлый год" },
+      "看": { pinyin: "kàn", ru: "смотреть, видеть" },
+      "照片": { pinyin: "zhàopiàn", ru: "фотография" }
+    },
+    vocabulary: [
+      { word: "新年", pinyin: "xīnnián", translation: "новый год" },
+      { word: "下雪", pinyin: "xià xuě", translation: "идёт снег, снегопад" },
+      { word: "雪", pinyin: "xuě", translation: "снег" },
+      { word: "雪花", pinyin: "xuěhuā", translation: "снежинка" },
+      { word: "堆雪人", pinyin: "duī xuěrén", translation: "лепить снеговика" },
+      { word: "岁", pinyin: "suì", translation: "лет (возраст)" },
+      { word: "开心", pinyin: "kāixīn", translation: "быть счастливым, радоваться" },
+      { word: "去年", pinyin: "qùnián", translation: "прошлый год" },
+      { word: "照片", pinyin: "zhàopiàn", translation: "фотография" }
+    ],
+    translation: [
+      { speaker: "A", text: "С новым годом!" },
+      { speaker: "B", text: "С новым годом! Идёт снег?" },
+      { speaker: "A", text: "Да, везде снег. Снежинки очень красивые!" },
+      { speaker: "B", text: "Правда? Тогда давай вместе лепить снеговика!" },
+      { speaker: "A", text: "Хорошая идея! Сколько тебе лет в этом году?" },
+      { speaker: "B", text: "Мне двадцать три года. А тебе?" },
+      { speaker: "A", text: "Мне двадцать пять. Какие у тебя планы на Новый год?" },
+      { speaker: "B", text: "Я хочу сфотографироваться с друзьями, будет очень весело!" },
+      { speaker: "A", text: "Я тоже хочу поехать в Пекин смотреть на снег. У тебя есть фотографии снега в Пекине?" },
+      { speaker: "B", text: "Нет фотографий этого года, но у меня есть фото прошлого года, как я смотрел снег в Пекине. Смотри!" }
+    ]
+  },
+
+  // === ТЕКСТ 4: Страны и люди ===
+  {
+    id: "countries",
+    titleRu: "Страны и люди",
+    titleZh: "国家和人",
+    tags: ["HSK1+", "Диалог"],
+    cover: "https://placehold.co/600x400/2c1533/f4c430?text=国家和人",
+    text: [
+      { speaker: "A", text: "你是哪里人？" },
+      { speaker: "B", text: "我是俄罗斯人，我住在莫斯科。你呢？" },
+      { speaker: "A", text: "我是中国人，我住在北京。你去过中国吗？" },
+      { speaker: "B", text: "去过！我去过北京和上海。北京的冬天很漂亮。" },
+      { speaker: "A", text: "那你明年想去哪儿？" },
+      { speaker: "B", text: "我想去韩国和日本。你呢？" },
+      { speaker: "A", text: "我想去美国和澳大利亚。悉尼和墨尔本都很漂亮。" },
+      { speaker: "B", text: "真的吗？我也想去美国。" },
+      { speaker: "A", text: "对，美国是个很好的国家。一切都很有意思！" }
+    ],
+    dictionary: {
+      "哪": { pinyin: "nǎ", ru: "какой, который" },
+      "儿": { pinyin: "ér", ru: "суффикс (эрхуа)" },
+      "人": { pinyin: "rén", ru: "человек" },
+      "俄罗斯": { pinyin: "éluósī", ru: "Россия" },
+      "住": { pinyin: "zhù", ru: "жить" },
+      "莫斯科": { pinyin: "mòsīkē", ru: "Москва" },
+      "中国": { pinyin: "zhōngguó", ru: "Китай" },
+      "北京": { pinyin: "běijīng", ru: "Пекин" },
+      "过": { pinyin: "guò", ru: "пройденный опыт" },
+      "上海": { pinyin: "shànghǎi", ru: "Шанхай" },
+      "冬天": { pinyin: "dōngtiān", ru: "зима" },
+      "韩国": { pinyin: "hánguó", ru: "Корея" },
+      "日本": { pinyin: "rìběn", ru: "Япония" },
+      "美国": { pinyin: "měiguó", ru: "Америка" },
+      "澳大利亚": { pinyin: "àodàlìyà", ru: "Австралия" },
+      "悉尼": { pinyin: "xīní", ru: "Сидней" },
+      "墨尔本": { pinyin: "mò'ěrběn", ru: "Мельбурн" },
+      "想": { pinyin: "xiǎng", ru: "хотеть" },
+      "哪儿": { pinyin: "nǎr", ru: "где, куда" },
+      "很": { pinyin: "hěn", ru: "очень" },
+      "漂亮": { pinyin: "piàoliang", ru: "красивый" },
+      "一切": { pinyin: "yīqiè", ru: "всё" }
+    },
+    vocabulary: [
+      { word: "人", pinyin: "rén", translation: "человек" },
+      { word: "住", pinyin: "zhù", translation: "жить" },
+      { word: "莫斯科", pinyin: "mòsīkē", translation: "Москва" },
+      { word: "北京", pinyin: "běijīng", translation: "Пекин" },
+      { word: "韩国", pinyin: "hánguó", translation: "Корея" },
+      { word: "日本", pinyin: "rìběn", translation: "Япония" },
+      { word: "美国", pinyin: "měiguó", translation: "Америка" },
+      { word: "澳大利亚", pinyin: "àodàlìyà", translation: "Австралия" },
+      { word: "悉尼", pinyin: "xīní", translation: "Сидней" },
+      { word: "墨尔本", pinyin: "mò'ěrběn", translation: "Мельбурн" },
+      { word: "哪儿", pinyin: "nǎr", translation: "где, куда" },
+      
+    ],
+    translation: [
+      { speaker: "A", text: "Ты откуда родом?" },
+      { speaker: "B", text: "Я русский, живу в Москве. А ты?" },
+      { speaker: "A", text: "Я китаец, живу в Пекине. Ты был в Китае?" },
+      { speaker: "B", text: "Был! Я был в Пекине и Шанхае. Зима в Пекине очень красивая." },
+      { speaker: "A", text: "Тогда куда ты хочешь поехать в следующем году?" },
+      { speaker: "B", text: "Я хочу поехать в Корею и Японию. А ты?" },
+      { speaker: "A", text: "Я хочу поехать в Америку и Австралию. Сидней и Мельбурн очень красивые." },
+      { speaker: "B", text: "Правда? Я тоже хочу поехать в Америку." },
+      { speaker: "A", text: "Да, Америка — отличная страна. Там всё очень интересно!" }
+    ]
+  },
+
+  // === ТЕКСТ 5: Профессии ===
+  {
+    id: "jobs",
+    titleRu: "Профессии",
+    titleZh: "职业",
+    tags: ["HSK1+", "Диалог"],
+    cover: "https://placehold.co/600x400/2c1533/f4c430?text=职业",
+    text: [
+      { speaker: "A", text: "你将来想做什么工作？" },
+      { speaker: "B", text: "我想当医生。你呢？" },
+      { speaker: "A", text: "我想当记者或者律师。我姐姐是护士，她每天在医院工作。" },
+      { speaker: "B", text: "那辛苦吗？" },
+      { speaker: "A", text: "是很辛苦，但是很有意义。我妹妹想当导游。" },
+      { speaker: "B", text: "有意思！我弟弟想当宇航员。他想去太空。" },
+      { speaker: "A", text: "那他一定很努力地学习。你想当厨师吗？" },
+      { speaker: "B", text: "不想，我不想做饭。但是我想当工程师。" }
+    ],
+    dictionary: {
+      "将来": { pinyin: "jiānglái", ru: "в будущем" },
+      "想": { pinyin: "xiǎng", ru: "хотеть" },
+      "做": { pinyin: "zuò", ru: "делать" },
+      "工作": { pinyin: "gōngzuò", ru: "работа, работать" },
+      "当": { pinyin: "dāng", ru: "быть, служить" },
+      "医生": { pinyin: "yīshēng", ru: "врач" },
+      "记者": { pinyin: "jìzhě", ru: "журналист" },
+      "或者": { pinyin: "huòzhě", ru: "или" },
+      "律师": { pinyin: "lǜshī", ru: "юрист" },
+      "姐姐": { pinyin: "jiějie", ru: "старшая сестра" },
+      "护士": { pinyin: "hùshi", ru: "медсестра" },
+      "医院": { pinyin: "yīyuàn", ru: "больница" },
+      "辛苦": { pinyin: "xīnkǔ", ru: "тяжёлый, трудный" },
+      "意义": { pinyin: "yìyì", ru: "смысл, значение" },
+      "妹妹": { pinyin: "mèimei", ru: "младшая сестра" },
+      "导游": { pinyin: "dǎoyóu", ru: "экскурсовод" },
+      "弟弟": { pinyin: "dìdi", ru: "младший брат" },
+      "宇航员": { pinyin: "yǔhángyuán", ru: "космонавт" },
+      "太空": { pinyin: "tàikōng", ru: "космос" },
+      "努力": { pinyin: "nǔlì", ru: "старательный, усердный" },
+      "厨师": { pinyin: "chúshī", ru: "повар" },
+      "做饭": { pinyin: "zuò fàn", ru: "готовить еду" },
+      "工程师": { pinyin: "gōngchéngshī", ru: "инженер" }
+    },
+    vocabulary: [
+      { word: "工作", pinyin: "gōngzuò", translation: "работа, работать" },
+      { word: "医生", pinyin: "yīshēng", translation: "врач" },
+      { word: "记者", pinyin: "jìzhě", translation: "журналист" },
+      { word: "律师", pinyin: "lǜshī", translation: "юрист" },
+      { word: "护士", pinyin: "hùshi", translation: "медсестра" },
+      { word: "医院", pinyin: "yīyuàn", translation: "больница" },
+      { word: "导游", pinyin: "dǎoyóu", translation: "экскурсовод" },
+      { word: "宇航员", pinyin: "yǔhángyuán", translation: "космонавт" },
+      { word: "厨师", pinyin: "chúshī", translation: "повар" },
+      { word: "做饭", pinyin: "zuò fàn", translation: "готовить еду" },
+      { word: "工程师", pinyin: "gōngchéngshī", translation: "инженер" },
+      { word: "辛苦", pinyin: "xīnkǔ", translation: "тяжёлый, трудный" }
+    ],
+    translation: [
+      { speaker: "A", text: "Кем ты хочешь работать в будущем?" },
+      { speaker: "B", text: "Я хочу стать врачом. А ты?" },
+      { speaker: "A", text: "Я хочу стать журналистом или юристом. Моя старшая сестра — медсестра, она каждый день работает в больнице." },
+      { speaker: "B", text: "Это же тяжело?" },
+      { speaker: "A", text: "Да, это очень трудно, но имеет большой смысл. Моя младшая сестра хочет стать экскурсоводом." },
+      { speaker: "B", text: "Интересно! Мой младший брат хочет стать космонавтом. Он хочет полететь в космос." },
+      { speaker: "A", text: "Тогда он, должно быть, очень усердно учится. Ты хочешь быть поваром?" },
+      { speaker: "B", text: "Нет, я не хочу готовить еду. Но я хочу стать инженером." }
+    ]
+  },
+
+  // === ТЕКСТ 6: Знакомство ===
   {
     id: "meeting",
     titleRu: "Знакомство",
@@ -75,13 +345,12 @@ export const READINGS = [
       { speaker: "A", text: "你好！你叫什么名字？" },
       { speaker: "B", text: "我叫王玉。你呢？" },
       { speaker: "A", text: "我叫伊万。很高兴认识你！" },
-      { speaker: "B", text: "我也很高兴认识你。你几岁？" },
+      { speaker: "B", text: "我也很高兴认识你。你多大了？" },
       { speaker: "A", text: "我二十五岁。你呢？" },
       { speaker: "B", text: "我二十三岁。你是中国人吗？" },
-      { speaker: "A", text: "不是，我是俄罗斯人。你学中文吗？" },
-      { speaker: "B", text: "对，我学中文。你的中文很好！" },
-      { speaker: "A", text: "谢谢！" },
-      { speaker: "B", text: "哪里哪里！" }
+      { speaker: "A", text: "不是，我是俄罗斯人。我在学中文。" },
+      { speaker: "B", text: "你的中文很好！" },
+      { speaker: "A", text: "谢谢！哪里哪里，我还在学习。" }
     ],
     dictionary: {
       "叫": { pinyin: "jiào", ru: "звать, называться" },
@@ -98,7 +367,7 @@ export const READINGS = [
       "中文": { pinyin: "zhōngwén", ru: "китайский язык" },
       "好": { pinyin: "hǎo", ru: "хороший, хорошо" },
       "谢谢": { pinyin: "xièxie", ru: "спасибо" },
-      "哪里哪里": { pinyin: "nǎli nǎli", ru: "да ладно тебе (вежл.)" }
+      "哪里哪里": { pinyin: "nǎli nǎli", ru: "да ладно тебе (вежл. ответ на похвалу)" }
     },
     vocabulary: [
       { word: "叫", pinyin: "jiào", translation: "звать, называться" },
@@ -118,14 +387,13 @@ export const READINGS = [
       { speaker: "B", text: "Я тоже очень рад познакомиться. Сколько тебе лет?" },
       { speaker: "A", text: "Мне двадцать пять лет. А тебе?" },
       { speaker: "B", text: "Мне двадцать три года. Ты китаец?" },
-      { speaker: "A", text: "Нет, я русский. Ты учишь китайский?" },
-      { speaker: "B", text: "Да, я учу китайский. Твой китайский очень хороший!" },
-      { speaker: "A", text: "Спасибо!" },
-      { speaker: "B", text: "Да ладно тебе!" }
+      { speaker: "A", text: "Нет, я русский. Я учу китайский." },
+      { speaker: "B", text: "Твой китайский очень хороший!" },
+      { speaker: "A", text: "Спасибо! Да ладно тебе, я ещё учусь." }
     ]
   },
 
-  // === ТЕКСТ 3: Обычная жизнь ===
+  // === ТЕКСТ 7: Обычная жизнь ===
   {
     id: "daily-life",
     titleRu: "Обычная жизнь",
@@ -133,8 +401,8 @@ export const READINGS = [
     tags: ["HSK1", "История"],
     cover: "https://placehold.co/600x400/2c1533/f4c430?text=日常生活",
     text: [
-      { speaker: "A", text: "你每天的日常生活是什么？" },
-      { speaker: "B", text: "我早上七点起床，八点上学校。" },
+      { speaker: "A", text: "你每天的生活是怎样的？" },
+      { speaker: "B", text: "我早上七点起床，八点去学校。" },
       { speaker: "A", text: "你中午在学校吃午饭吗？" },
       { speaker: "B", text: "对，我和朋友一起吃午饭。下午五点放学，回家吃晚饭。" },
       { speaker: "A", text: "你晚上做什么？" },
@@ -142,7 +410,7 @@ export const READINGS = [
       { speaker: "A", text: "你几点睡觉？" },
       { speaker: "B", text: "我十点半睡觉。你呢？" },
       { speaker: "A", text: "我也十点半睡觉。我有两只猫，它们很可爱！" },
-      { speaker: "B", text: "真有意思！你也有狗吗？" },
+      { speaker: "B", text: "真有意思！你有狗吗？" },
       { speaker: "A", text: "没有，我没有狗，只有猫。" }
     ],
     dictionary: {
@@ -152,7 +420,7 @@ export const READINGS = [
       "早上": { pinyin: "zǎoshang", ru: "утро" },
       "点": { pinyin: "diǎn", ru: "час" },
       "起床": { pinyin: "qǐchuáng", ru: "вставать (с постели)" },
-      "上学校": { pinyin: "shàng xuéxiào", ru: "идти в школу" },
+      "去学校": { pinyin: "qù xuéxiào", ru: "идти в школу" },
       "中午": { pinyin: "zhōngwǔ", ru: "полдень" },
       "吃": { pinyin: "chī", ru: "есть, кушать" },
       "朋友": { pinyin: "péngyou", ru: "друг" },
@@ -189,7 +457,7 @@ export const READINGS = [
       { word: "狗", pinyin: "gǒu", translation: "собака" }
     ],
     translation: [
-      { speaker: "A", text: "Какова твоя повседневная жизнь каждый день?" },
+      { speaker: "A", text: "Чем ты занимаешься каждый день?" },
       { speaker: "B", text: "Я встаю в семь утра, иду в школу в восемь." },
       { speaker: "A", text: "Ты обедаешь в школе в полдень?" },
       { speaker: "B", text: "Да, я ем обед с другом. После обеда в пять заканчиваются уроки, возвращаюсь домой и ужинаю." },
@@ -198,12 +466,12 @@ export const READINGS = [
       { speaker: "A", text: "Во сколько ты спишь?" },
       { speaker: "B", text: "Я сплю в десять тридцать. А ты?" },
       { speaker: "A", text: "Я тоже сплю в десять тридцать. У меня два кота, они очень милые!" },
-      { speaker: "B", text: "Очень интересно! У тебя также есть собака?" },
+      { speaker: "B", text: "Очень интересно! У тебя есть собака?" },
       { speaker: "A", text: "Нет, у меня нет собаки, только коты." }
     ]
   },
 
-  // === ТЕКСТ 4: Работа и учёба ===
+  // === ТЕКСТ 8: Работа и учёба ===
   {
     id: "work-study",
     titleRu: "Работа и учёба",
@@ -212,9 +480,9 @@ export const READINGS = [
     cover: "https://placehold.co/600x400/2c1533/f4c430?text=工作和学习",
     text: [
       { speaker: "A", text: "你工作吗？" },
-      { speaker: "B", text: "不，我是学生。我在大学学习中文和俄语。" },
-      { speaker: "A", text: "你的老师是大学老师吗？" },
-      { speaker: "B", text: "对，我的老师是大学老师。她教我们中文。" },
+      { speaker: "B", text: "不，我是学生。我在大学学中文和俄语。" },
+      { speaker: "A", text: "你的老师是大学教授吗？" },
+      { speaker: "B", text: "对，我的老师是大学教授。她教我们中文。" },
       { speaker: "A", text: "你几点上课？" },
       { speaker: "B", text: "我上午九点上课，下午两点下课。" },
       { speaker: "A", text: "这个星期你有几节课？" },
@@ -226,10 +494,11 @@ export const READINGS = [
       "工作": { pinyin: "gōngzuò", ru: "работа, работать" },
       "学生": { pinyin: "xuésheng", ru: "ученик, студент" },
       "大学": { pinyin: "dàxué", ru: "университет" },
-      "学习": { pinyin: "xuéxi", ru: "учить, учиться" },
+      "学习": { pinyin: "xuéxí", ru: "учить, учиться" },
       "中文": { pinyin: "zhōngwén", ru: "китайский язык" },
       "俄语": { pinyin: "éyǔ", ru: "русский язык" },
       "老师": { pinyin: "lǎoshī", ru: "учитель, преподаватель" },
+      "教授": { pinyin: "jiàoshòu", ru: "профессор" },
       "教": { pinyin: "jiāo", ru: "преподавать, учить" },
       "我们": { pinyin: "wǒmen", ru: "мы, нас" },
       "点": { pinyin: "diǎn", ru: "час" },
@@ -248,7 +517,7 @@ export const READINGS = [
       { word: "工作", pinyin: "gōngzuò", translation: "работа, работать" },
       { word: "学生", pinyin: "xuésheng", translation: "ученик, студент" },
       { word: "大学", pinyin: "dàxué", translation: "университет" },
-      { word: "学习", pinyin: "xuéxi", translation: "учить, учиться" },
+      { word: "学习", pinyin: "xuéxí", translation: "учить, учиться" },
       { word: "中文", pinyin: "zhōngwén", translation: "китайский язык" },
       { word: "俄语", pinyin: "éyǔ", translation: "русский язык" },
       { word: "老师", pinyin: "lǎoshī", translation: "учитель, преподаватель" },
@@ -260,9 +529,9 @@ export const READINGS = [
     ],
     translation: [
       { speaker: "A", text: "Ты работаешь?" },
-      { speaker: "B", text: "Нет, я студент. Я учусь в университете на китайский и русский языки." },
+      { speaker: "B", text: "Нет, я студент. Я изучаю в университете китайский и русский языки." },
       { speaker: "A", text: "Твой учитель — преподаватель университета?" },
-      { speaker: "B", text: "Да, мой учитель — преподаватель университета. Она преподает нам китайский." },
+      { speaker: "B", text: "Да, мой учитель — профессор университета. Она преподает нам китайский." },
       { speaker: "A", text: "Во сколько у тебя уроки?" },
       { speaker: "B", text: "У меня уроки в девять утра, заканчиваются в два часа дня." },
       { speaker: "A", text: "Сколько уроков у тебя на этой неделе?" },
